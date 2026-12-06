@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "909678735228",
+    "project_id": "nutrivision-80454",
+    "storage_bucket": "nutrivision-80454.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:909678735228:android:a61a90a0b1d3c406877ef9",
+        "android_client_info": {
+          "package_name": "com.example.final_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDIplX7TprtMcJj5vL1kuq1zbYRGes8oiM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
