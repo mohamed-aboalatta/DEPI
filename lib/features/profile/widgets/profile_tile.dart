@@ -10,6 +10,7 @@ class ProfileTile extends StatelessWidget {
   final String? value;
   final Widget? trailing;
   final bool showChevron;
+  final VoidCallback? onTap;
 
   const ProfileTile({
     super.key,
@@ -18,27 +19,35 @@ class ProfileTile extends StatelessWidget {
     this.value,
     this.trailing,
     this.showChevron = true,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Row(
-        children: [
-          Icon(icon, size: 16, color: AppColors.greyColor),
-          const WidthSpace(10),
-          Expanded(child: Text(title, style: AppTextStyles.black12w500)),
-          if (value != null) ...[
-            Text(value!, style: AppTextStyles.grey11w400),
-            const WidthSpace(6),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          children: [
+            Icon(icon, size: 16, color: AppColors.greyColor),
+            const WidthSpace(10),
+            Expanded(child: Text(title, style: AppTextStyles.black12w500)),
+            if (value != null) ...[
+              Text(value!, style: AppTextStyles.grey11w400),
+              const WidthSpace(6),
+            ],
+            if (trailing != null)
+              trailing!
+            else if (showChevron)
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 16,
+                color: AppColors.greyColor,
+              ),
           ],
-          if (trailing != null)
-            trailing!
-          else if (showChevron)
-            Icon(Icons.chevron_right_rounded,
-                size: 16, color: AppColors.greyColor),
-        ],
+        ),
       ),
     );
   }

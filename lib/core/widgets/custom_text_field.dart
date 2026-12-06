@@ -6,11 +6,13 @@ class CustomTextField extends StatefulWidget {
   final String hintText;
   final IconData prefixIcon;
   final bool isPassword;
+  final TextEditingController? controller;
 
   const CustomTextField({
     super.key,
     required this.hintText,
     required this.prefixIcon,
+    this.controller,
     this.isPassword = false,
   });
 
@@ -26,6 +28,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
     final bool shouldObscure = widget.isPassword ? _isObscured : false;
 
     return TextFormField(
+      controller: widget.controller,
       autofocus: false,
       obscureText: shouldObscure,
       decoration: InputDecoration(

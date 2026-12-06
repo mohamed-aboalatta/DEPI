@@ -16,7 +16,7 @@ class AuthHeader extends StatelessWidget {
       children: [
         Row(
           children: [
-            Image.asset('assets/images/nturvision.png', width: 38),
+            Image.asset('assets/images/nturivision.png', width: 38),
             const SizedBox(width: 8),
             Text('NutriVision', style: AppTextStyles.black21w700),
           ],
