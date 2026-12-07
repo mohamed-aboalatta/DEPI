@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/styling/app_colors.dart';
@@ -7,6 +9,40 @@ class Meal extends StatelessWidget {
   final MealItem meal;
 
   const Meal({super.key, required this.meal});
+
+  Widget _buildImage() {
+    final path = meal.imagePath;
+    if (path != null && path.isNotEmpty) {
+      final file = File(path);
+      if (file.existsSync()) {
+        return Image.file(
+          file,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => _placeholder(),
+        );
+      }
+    }
+
+    if (meal.image.isNotEmpty) {
+      return Image.asset(
+        meal.image,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => _placeholder(),
+      );
+    }
+
+    return _placeholder();
+  }
+
+  Widget _placeholder() {
+    return Container(
+      color: AppColors.colorE8F8EF,
+      child: Icon(
+        Icons.restaurant_rounded,
+        color: AppColors.greenColor,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,17 +60,7 @@ class Meal extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Image.asset(
-                  meal.image,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => Container(
-                    color: AppColors.colorE8F8EF,
-                    child: Icon(
-                      Icons.restaurant_rounded,
-                      color: AppColors.greenColor,
-                    ),
-                  ),
-                ),
+                _buildImage(),
                 Positioned(
                   right: 8,
                   bottom: 8,

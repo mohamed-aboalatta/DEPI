@@ -5,7 +5,6 @@ import '../../../core/styling/app_text_styles.dart';
 import '../../../core/widgets/spacing_widget.dart';
 import 'macro.dart';
 
-
 class DailyFuelCard extends StatelessWidget {
   final String streakText;
   final String consumedKcalText;
@@ -49,10 +48,7 @@ class DailyFuelCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                  "Today's fuel",
-                  style: AppTextStyles.black16w500
-              ),
+              Text("Today's fuel", style: AppTextStyles.black16w500),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -63,13 +59,13 @@ class DailyFuelCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                    streakText,
-                    style: AppTextStyles.color00A54C11w500
+                  streakText,
+                  style: AppTextStyles.color00A54C11w500,
                 ),
               ),
             ],
           ),
-          HeightSpace(10),
+          const HeightSpace(10),
           Row(
             children: [
               SizedBox(
@@ -80,7 +76,7 @@ class DailyFuelCard extends StatelessWidget {
                   children: [
                     SizedBox.expand(
                       child: CircularProgressIndicator(
-                        value: calorieProgress,
+                        value: calorieProgress.clamp(0.0, 1.0),
                         strokeWidth: 9,
                         strokeCap: StrokeCap.round,
                         backgroundColor: AppColors.colorE8F8EF,
@@ -91,44 +87,44 @@ class DailyFuelCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                            consumedKcalText,
-                            style: AppTextStyles.black27w700
+                          consumedKcalText,
+                          style: AppTextStyles.black27w700,
                         ),
                         Text(
-                            goalKcalText,
-                            style: AppTextStyles.grey11w400
+                          goalKcalText,
+                          style: AppTextStyles.grey11w400,
                         ),
                       ],
                     ),
                   ],
                 ),
               ),
-              WidthSpace(18),
+              const WidthSpace(18),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                        remainingKcalText,
-                        style: AppTextStyles.black14w600
+                      remainingKcalText,
+                      style: AppTextStyles.black14w600,
                     ),
-                    HeightSpace(10),
+                    const HeightSpace(10),
                     MacroProgressBar(
                       label: 'Protein',
                       text: proteinText,
-                      value: proteinProgress,
+                      value: proteinProgress.clamp(0.0, 1.0),
                       color: AppColors.greenColor,
                     ),
                     MacroProgressBar(
                       label: 'Carbs',
                       text: carbsText,
-                      value: carbsProgress,
+                      value: carbsProgress.clamp(0.0, 1.0),
                       color: AppColors.greenColor,
                     ),
                     MacroProgressBar(
                       label: 'Fats',
                       text: fatsText,
-                      value: fatsProgress,
+                      value: fatsProgress.clamp(0.0, 1.0),
                       color: AppColors.colorFFA000,
                     ),
                   ],
