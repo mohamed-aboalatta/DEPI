@@ -4,7 +4,7 @@ import '../../features/diary/widgets/diary_view_body.dart';
 import '../../features/home/widgets/home_view_body.dart';
 import '../../features/insights/widgets/insights_view_body.dart';
 import '../../features/profile/widgets/profile_view_body.dart';
-import '../../features/scan/widgets/scan_view_body.dart';
+import '../../features/scan/view/scan_view.dart';
 import '../styling/app_colors.dart';
 import 'app_bottom_nav.dart';
 
@@ -21,7 +21,7 @@ class _MainShellState extends State<MainShell> {
   final List<Widget> _pages = const [
     HomeViewBody(),
     DiaryViewBody(),
-    ScanViewBody(),
+    ScanView(),
     InsightsViewBody(),
     ProfileViewBody(),
   ];

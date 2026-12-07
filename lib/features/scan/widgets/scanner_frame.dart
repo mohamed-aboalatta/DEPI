@@ -1,22 +1,39 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+
 import '../../../../../core/widgets/spacing_widget.dart';
 import '../../../core/styling/app_colors.dart';
 import '../../../core/styling/app_text_styles.dart';
 
 class ScannerFrame extends StatelessWidget {
-  const ScannerFrame({super.key});
+  final String? imagePath;
+
+  const ScannerFrame({super.key, this.imagePath});
 
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
       aspectRatio: 1.1,
       child: Container(
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: AppColors.blackColor,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Stack(
           children: [
+            if (imagePath != null)
+              Positioned.fill(
+                child: Image.file(
+                  File(imagePath!),
+                  fit: BoxFit.cover,
+                ),
+              ),
+            if (imagePath != null)
+              Positioned.fill(
+                child: Container(color: Colors.black26),
+              ),
             Positioned(
               top: 14,
               left: 14,
@@ -24,7 +41,7 @@ class ScannerFrame extends StatelessWidget {
                 padding:
                 const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
-                  color: Colors.white12,
+                  color: Colors.black54,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
@@ -42,51 +59,51 @@ class ScannerFrame extends StatelessWidget {
                 ),
               ),
             ),
-            // Flash
             Positioned(
               top: 14,
               right: 14,
               child: Icon(Icons.flash_on_rounded,
                   size: 18, color: AppColors.whiteColor),
             ),
-            // Corners
-            const Positioned(
-                top: 44, left: 24, child: _Corner(top: true, left: true)),
-            const Positioned(
-                top: 44, right: 24, child: _Corner(top: true, left: false)),
-            const Positioned(
-                bottom: 44, left: 24, child: _Corner(top: false, left: true)),
-            const Positioned(
-                bottom: 44,
-                right: 24,
-                child: _Corner(top: false, left: false)),
-            // Center
-            Center(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.restaurant_rounded,
-                      size: 26, color: Colors.white24),
-                  const WidthSpace(14),
-                  CircleAvatar(
-                    radius: 30,
-                    backgroundColor: Colors.white12,
-                    child: Icon(Icons.camera_alt_outlined,
-                        size: 26, color: AppColors.whiteColor),
-                  ),
-                  const WidthSpace(14),
-                  const Icon(Icons.dinner_dining_rounded,
-                      size: 26, color: Colors.white24),
-                ],
+            if (imagePath == null) ...[
+              const Positioned(
+                  top: 44, left: 24, child: _Corner(top: true, left: true)),
+              const Positioned(
+                  top: 44, right: 24, child: _Corner(top: true, left: false)),
+              const Positioned(
+                  bottom: 44, left: 24, child: _Corner(top: false, left: true)),
+              const Positioned(
+                  bottom: 44,
+                  right: 24,
+                  child: _Corner(top: false, left: false)),
+              Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.restaurant_rounded,
+                        size: 26, color: Colors.white24),
+                    const WidthSpace(14),
+                    CircleAvatar(
+                      radius: 30,
+                      backgroundColor: Colors.white12,
+                      child: Icon(Icons.camera_alt_outlined,
+                          size: 26, color: AppColors.whiteColor),
+                    ),
+                    const WidthSpace(14),
+                    const Icon(Icons.dinner_dining_rounded,
+                        size: 26, color: Colors.white24),
+                  ],
+                ),
               ),
-            ),
-            // Hint
+            ],
             Positioned(
               bottom: 16,
               left: 0,
               right: 0,
               child: Text(
-                'Keep the whole plate in view.',
+                imagePath != null
+                    ? 'Analyzing your meal...'
+                    : 'Keep the whole plate in view.',
                 textAlign: TextAlign.center,
                 style: AppTextStyles.grey10w400
                     .copyWith(color: AppColors.colorC9EFDD),
