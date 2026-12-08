@@ -29,8 +29,28 @@ class TodayFuelSection extends StatelessWidget {
     return collection.snapshots();
   }
 
+  DateTime _dayOnly(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
+
   bool _isSameDay(DateTime a, DateTime b) {
     return a.year == b.year && a.month == b.month && a.day == b.day;
+  }
+
+  int _calculateStreak(Set<DateTime> activeDays, DateTime today) {
+    DateTime cursor = today;
+    if (!activeDays.contains(cursor)) {
+      final yesterday = today.subtract(const Duration(days: 1));
+      if (!activeDays.contains(yesterday)) {
+        return 0;
+      }
+      cursor = yesterday;
+    }
+
+    int streak = 0;
+    while (activeDays.contains(cursor)) {
+      streak++;
+      cursor = cursor.subtract(const Duration(days: 1));
+    }
+    return streak;
   }
 
   String _formatNumber(int value) {
@@ -54,10 +74,11 @@ class TodayFuelSection extends StatelessWidget {
         double totalProtein = 0;
         double totalCarbs = 0;
         double totalFat = 0;
+        final Set<DateTime> activeDays = {};
+        final now = DateTime.now();
+        final today = _dayOnly(now);
 
         if (snapshot.hasData) {
-          final now = DateTime.now();
-
           for (final doc in snapshot.data!.docs) {
             final data = doc.data() as Map<String, dynamic>?;
             if (data == null) continue;
@@ -66,6 +87,8 @@ class TodayFuelSection extends StatelessWidget {
             if (timestamp == null) continue;
 
             final mealDate = timestamp.toDate();
+            activeDays.add(_dayOnly(mealDate));
+
             if (!_isSameDay(mealDate, now)) continue;
 
             final kcal = data['totalCalories'];
@@ -80,6 +103,7 @@ class TodayFuelSection extends StatelessWidget {
           }
         }
 
+        final streakDays = _calculateStreak(activeDays, today);
         final consumedInt = totalKcal.round();
         final remainingInt = (goalCalories - totalKcal).round();
 
@@ -88,6 +112,7 @@ class TodayFuelSection extends StatelessWidget {
             : '${_formatNumber(remainingInt.abs())} kcal over';
 
         return DailyFuelCard(
+          streakText: '$streakDays-day streak',
           consumedKcalText: _formatNumber(consumedInt),
           goalKcalText: 'of ${_formatNumber(goalCalories.round())} kcal',
           remainingKcalText: remainingText,

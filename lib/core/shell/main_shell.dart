@@ -9,22 +9,39 @@ import '../styling/app_colors.dart';
 import 'app_bottom_nav.dart';
 
 class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+  final int initialIndex;
+
+  const MainShell({super.key, this.initialIndex = 0});
+
+  static _MainShellState? of(BuildContext context) {
+    return context.findAncestorStateOfType<_MainShellState>();
+  }
 
   @override
   State<MainShell> createState() => _MainShellState();
 }
 
 class _MainShellState extends State<MainShell> {
-  int _currentIndex = 0;
+  late int _currentIndex;
 
-  final List<Widget> _pages = const [
-    HomeViewBody(),
-    DiaryViewBody(),
-    ScanView(),
-    InsightsViewBody(),
-    ProfileViewBody(),
+  late final List<Widget> _pages = [
+    const HomeViewBody(),
+    const DiaryViewBody(),
+    const ScanView(),
+    const InsightsViewBody(),
+    const ProfileViewBody(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = widget.initialIndex.clamp(0, 4);
+  }
+
+  void switchTab(int index) {
+    if (index < 0 || index >= _pages.length) return;
+    setState(() => _currentIndex = index);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +50,7 @@ class _MainShellState extends State<MainShell> {
       body: IndexedStack(index: _currentIndex, children: _pages),
       bottomNavigationBar: AppBottomNav(
         currentIndex: _currentIndex,
-        onTap: (i) => setState(() => _currentIndex = i),
+        onTap: switchTab,
       ),
     );
   }

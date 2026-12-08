@@ -11,7 +11,6 @@ import '../../../../core/widgets/labeled_field.dart';
 import '../../../../core/widgets/primary_button_widget.dart';
 import '../../../../core/widgets/spacing_widget.dart';
 
-
 class SignUpViewBody extends StatelessWidget {
   const SignUpViewBody({super.key});
 
@@ -21,7 +20,7 @@ class SignUpViewBody extends StatelessWidget {
       listener: (context, state) {
         if (state is SignUpSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
+            const SnackBar(
               content: Text(
                 "Sign Up success",
                 style: TextStyle(fontSize: 20),
@@ -31,13 +30,13 @@ class SignUpViewBody extends StatelessWidget {
           );
           Navigator.pushReplacement(
             context,
-            MaterialPageRoute(builder: (context) => LoginView()),
+            MaterialPageRoute(builder: (context) => const LoginView()),
           );
         }
         if (state is SignUpFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.msg, style: TextStyle(fontSize: 20)),
+              content: Text(state.msg, style: const TextStyle(fontSize: 20)),
               backgroundColor: Colors.red,
             ),
           );
@@ -56,11 +55,12 @@ class SignUpViewBody extends StatelessWidget {
                     title: 'A healthier you starts here.',
                     subtitle: 'Create an account. Make room for better habits.',
                   ),
-                  const LabeledField(
+                  LabeledField(
                     label: 'Full name',
                     field: CustomTextField(
                       hintText: 'Your name',
                       prefixIcon: Icons.person_outline,
+                      controller: cubit.nameSignUpController,
                     ),
                   ),
                   LabeledField(
@@ -80,12 +80,13 @@ class SignUpViewBody extends StatelessWidget {
                       controller: cubit.passwordSignUpController,
                     ),
                   ),
-                  const LabeledField(
+                  LabeledField(
                     label: 'Confirm password',
                     field: CustomTextField(
                       hintText: 'Re-enter your password',
                       prefixIcon: Icons.lock_outline,
                       isPassword: true,
+                      controller: cubit.confirmPasswordSignUpController,
                     ),
                   ),
                   const HeightSpace(16),
@@ -97,7 +98,8 @@ class SignUpViewBody extends StatelessWidget {
                   )
                       : PrimaryButtonWidget(
                     buttonText: 'Create account',
-                    postfixIcon: const Icon(Icons.arrow_forward, size: 18),
+                    postfixIcon:
+                    const Icon(Icons.arrow_forward, size: 18),
                     onPressed: () {
                       cubit.signUp();
                     },

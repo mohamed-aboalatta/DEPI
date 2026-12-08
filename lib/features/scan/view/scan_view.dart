@@ -1,3 +1,4 @@
+import 'package:final_project/core/shell/main_shell.dart';
 import 'package:final_project/features/scan/view/scan_result_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,7 +34,7 @@ class ScanView extends StatelessWidget {
             );
             context.read<ScanCubit>().reset();
           } else if (state is ScanSuccess) {
-            Navigator.push(
+            Navigator.push<bool>(
               context,
               MaterialPageRoute(
                 builder: (_) => ScanResultView(
@@ -41,9 +42,11 @@ class ScanView extends StatelessWidget {
                   imagePath: state.imagePath,
                 ),
               ),
-            ).then((_) {
-              if (context.mounted) {
-                context.read<ScanCubit>().reset();
+            ).then((saved) {
+              if (!context.mounted) return;
+              context.read<ScanCubit>().reset();
+              if (saved == true) {
+                MainShell.of(context)?.switchTab(1);
               }
             });
           }
