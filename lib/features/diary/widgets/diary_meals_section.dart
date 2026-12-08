@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/widgets/spacing_widget.dart';
 import '../../../core/styling/app_colors.dart';
 import '../../../core/styling/app_text_styles.dart';
-import '../../home/models/meal_item.dart';
+import '../../home/widgets/meal_item.dart';
 import 'diary_meal_tile.dart';
 
 class DiaryMealsSection extends StatelessWidget {

@@ -5,10 +5,19 @@ import '../../../core/styling/app_text_styles.dart';
 import '../../../core/widgets/spacing_widget.dart';
 
 class ProfileUserCard extends StatelessWidget {
-  const ProfileUserCard({super.key});
+  final String name;
+  final VoidCallback onEditTap;
+
+  const ProfileUserCard({
+    super.key,
+    required this.name,
+    required this.onEditTap,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final displayName = name.trim().isEmpty ? 'Alex' : name.trim();
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -22,27 +31,36 @@ class ProfileUserCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Alex', style: AppTextStyles.black20w700),
+                Text(displayName, style: AppTextStyles.black20w700),
                 const HeightSpace(4),
-                Text('Your goals. Your pace.\nA little healthier every day.',
-                    style: AppTextStyles.grey11w400),
+                Text(
+                  'Your goals. Your pace.\nA little healthier every day.',
+                  style: AppTextStyles.grey11w400,
+                ),
               ],
             ),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.whiteColor,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.edit_outlined,
-                    size: 12, color: AppColors.blackColor),
-                const WidthSpace(4),
-                Text('Edit', style: AppTextStyles.black11w600),
-              ],
+          InkWell(
+            onTap: onEditTap,
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: AppColors.whiteColor,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.edit_outlined,
+                    size: 12,
+                    color: AppColors.blackColor,
+                  ),
+                  const WidthSpace(4),
+                  Text('Edit', style: AppTextStyles.black11w600),
+                ],
+              ),
             ),
           ),
         ],

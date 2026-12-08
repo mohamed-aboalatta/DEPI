@@ -5,7 +5,32 @@ import '../../../core/styling/app_text_styles.dart';
 import '../../../core/widgets/spacing_widget.dart';
 
 class DailyGoalsCard extends StatelessWidget {
-  const DailyGoalsCard({super.key});
+  final int goalCalories;
+  final int proteinGoal;
+  final int carbsGoal;
+  final int fatsGoal;
+  final VoidCallback onEditTap;
+
+  const DailyGoalsCard({
+    super.key,
+    required this.goalCalories,
+    required this.proteinGoal,
+    required this.carbsGoal,
+    required this.fatsGoal,
+    required this.onEditTap,
+  });
+
+  String _formatNumber(int value) {
+    final str = value.toString();
+    final buffer = StringBuffer();
+    for (int i = 0; i < str.length; i++) {
+      if (i > 0 && (str.length - i) % 3 == 0) {
+        buffer.write(',');
+      }
+      buffer.write(str[i]);
+    }
+    return buffer.toString();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,14 +47,27 @@ class DailyGoalsCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Daily goals', style: AppTextStyles.black14w600),
-              Text('Edit goals', style: AppTextStyles.color00A54C12w500),
+              InkWell(
+                onTap: onEditTap,
+                borderRadius: BorderRadius.circular(6),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                  child: Text(
+                    'Edit goals',
+                    style: AppTextStyles.color00A54C12w500,
+                  ),
+                ),
+              ),
             ],
           ),
           const HeightSpace(10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text('2,000', style: AppTextStyles.black26w700),
+              Text(
+                _formatNumber(goalCalories),
+                style: AppTextStyles.black26w700,
+              ),
               const WidthSpace(6),
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
@@ -40,11 +78,11 @@ class DailyGoalsCard extends StatelessWidget {
           const HeightSpace(12),
           Divider(height: 1, color: AppColors.colorDDE7E2),
           const HeightSpace(12),
-          const Row(
+          Row(
             children: [
-              Expanded(child: _Goal('Protein', '100 g')),
-              Expanded(child: _Goal('Carbs', '250 g')),
-              Expanded(child: _Goal('Fats', '65 g')),
+              Expanded(child: _Goal('Protein', '$proteinGoal g')),
+              Expanded(child: _Goal('Carbs', '$carbsGoal g')),
+              Expanded(child: _Goal('Fats', '$fatsGoal g')),
             ],
           ),
         ],

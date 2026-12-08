@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../../core/styling/app_colors.dart';
-import '../models/meal_item.dart';
+import 'meal_item.dart';
 
 class Meal extends StatelessWidget {
   final MealItem meal;

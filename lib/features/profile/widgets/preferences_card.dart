@@ -6,7 +6,22 @@ import '../../../core/widgets/spacing_widget.dart';
 import 'profile_tile.dart';
 
 class PreferencesCard extends StatelessWidget {
-  const PreferencesCard({super.key});
+  final String dietaryPreference;
+  final bool remindersEnabled;
+  final String units;
+  final VoidCallback onDietaryTap;
+  final ValueChanged<bool> onRemindersChanged;
+  final VoidCallback onUnitsTap;
+
+  const PreferencesCard({
+    super.key,
+    required this.dietaryPreference,
+    required this.remindersEnabled,
+    required this.units,
+    required this.onDietaryTap,
+    required this.onRemindersChanged,
+    required this.onUnitsTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,25 +38,28 @@ class PreferencesCard extends StatelessWidget {
         children: [
           Text('Preferences', style: AppTextStyles.black14w600),
           const HeightSpace(4),
-          const ProfileTile(
+          ProfileTile(
             icon: Icons.restaurant_menu_rounded,
             title: 'Dietary preferences',
-            value: 'Balanced',
+            value: dietaryPreference,
+            onTap: onDietaryTap,
           ),
           ProfileTile(
             icon: Icons.notifications_none_rounded,
             title: 'Reminders',
+            showChevron: false,
             trailing: Switch(
-              value: true,
-              onChanged: (_) {},
+              value: remindersEnabled,
+              onChanged: onRemindersChanged,
               activeTrackColor: AppColors.greenColor,
               activeThumbColor: AppColors.whiteColor,
             ),
           ),
-          const ProfileTile(
+          ProfileTile(
             icon: Icons.straighten_rounded,
             title: 'Units',
-            value: 'Metric',
+            value: units,
+            onTap: onUnitsTap,
           ),
         ],
       ),

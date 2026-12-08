@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/styling/app_text_styles.dart';
 import '../../../core/widgets/spacing_widget.dart';
-import '../../home/models/meal_item.dart';
+import '../../home/widgets/meal_item.dart';
 import 'date_selector.dart';
 import 'diary_header.dart';
 import 'diary_meals_section.dart';

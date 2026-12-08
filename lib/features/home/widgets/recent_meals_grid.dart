@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/styling/app_colors.dart';
 import '../../../core/styling/app_text_styles.dart';
-import '../models/meal_item.dart';
+import 'meal_item.dart';
 import 'meal.dart';
 
 class RecentMealsGrid extends StatelessWidget {
